@@ -1,1 +1,901 @@
-.git
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ukubona · The Kigo Geodesic</title>
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-dark.ico"/>
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-light.ico" media="(prefers-color-scheme:light)"/>
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-dark.png" as="image"/>
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-light.png" as="image"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #08080D;
+  --surface:    #0F0F18;
+  --surface2:   #16161F;
+  --border:     #1E1E2E;
+  --amber:      #F59E0B;
+  --amber-dim:  #92610A;
+  --amber-glow: #F59E0B18;
+  --text:       #E8E8F0;
+  --muted:      #7070A0;
+  --faint:      #2A2A3A;
+  --violet:     #A78BFA;
+  --violet-dim: #5B4D8A;
+  --violet-glow:#A78BFA14;
+  --teal:       #2DD4BF;
+  --teal-glow:  #2DD4BF14;
+  --serif:      'DM Serif Display', Georgia, serif;
+  --sans:       'DM Sans', system-ui, sans-serif;
+  --mono:       'DM Mono', 'Fira Mono', monospace;
+  --radius:     4px;
+}
+
+[data-theme="light"] {
+  --bg:         #F2F0EA;
+  --surface:    #FFFFFF;
+  --surface2:   #EDEAE2;
+  --border:     rgba(0,0,0,0.09);
+  --amber:      #92610A;
+  --amber-dim:  #7A5208;
+  --amber-glow: #92610A14;
+  --text:       #18160F;
+  --muted:      #6B6555;
+  --faint:      #D9D4C8;
+  --violet:     #5B4D8A;
+  --violet-dim: #3D336E;
+  --violet-glow:#5B4D8A14;
+  --teal:       #0F7B70;
+  --teal-glow:  #0F7B7014;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.35s, color 0.35s;
+}
+
+/* ── NAV ── */
+.site-nav {
+  position: sticky; top: 0; z-index: 300;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.35s;
+}
+.nav-inner {
+  max-width: 780px; margin: 0 auto;
+  padding: 0 2rem; height: 52px;
+  display: flex; align-items: center; gap: 0.85rem;
+}
+.logo-wrap {
+  width: 28px; height: 28px;
+  flex-shrink: 0; position: relative;
+}
+.logo-wrap img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  position: absolute; top: 0; left: 0;
+  transition: opacity 0.4s;
+  animation: spin 90s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .logo-wrap img { animation: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.logo-dark  { opacity: 1; }
+.logo-light { opacity: 0; }
+[data-theme="light"] .logo-dark  { opacity: 0; }
+[data-theme="light"] .logo-light { opacity: 1; }
+.nav-brand {
+  font-family: var(--serif); font-size: 0.95rem;
+  color: var(--text); flex: 1; letter-spacing: -0.01em;
+}
+.nav-sub {
+  font-family: var(--mono); font-size: 0.56rem;
+  color: var(--muted); letter-spacing: 0.08em; margin-left: 0.4rem;
+}
+.theme-btn {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 0.26rem 0.8rem;
+  font-family: var(--mono); font-size: 0.58rem;
+  color: var(--muted); cursor: pointer; letter-spacing: 0.06em;
+  transition: background 0.2s, color 0.2s; flex-shrink: 0;
+}
+.theme-btn:hover { color: var(--text); }
+
+/* ── HEADER ── */
+header {
+  padding: 3.5rem 2rem 2rem;
+  max-width: 780px; margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  font-family: var(--mono); font-size: 0.7rem;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 1rem;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1; font-weight: 400;
+  color: var(--text); margin-bottom: 0.75rem;
+}
+h1 em { font-style: italic; color: var(--amber); }
+.subtitle {
+  font-size: 0.875rem; color: var(--muted);
+  font-weight: 300; max-width: 580px; line-height: 1.7;
+}
+
+/* ── MAIN ── */
+main { max-width: 780px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+/* ── SECTION DIVIDER ── */
+.section-label {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 2.5rem 0 1.5rem;
+  font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted);
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── PROSE ── */
+.prose p {
+  font-size: 0.92rem; line-height: 1.85;
+  color: var(--text); font-weight: 300;
+  margin-bottom: 1.1rem;
+}
+.prose p:last-child { margin-bottom: 0; }
+.prose em { color: var(--amber); font-style: italic; }
+.prose strong { font-weight: 500; color: var(--text); }
+
+/* ── CALLOUT ── */
+.callout {
+  margin: 1.5rem 0; padding: 1rem 1.25rem;
+  border-left: 2px solid var(--amber-dim);
+  background: var(--amber-glow);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.88rem; line-height: 1.75;
+  color: var(--text); font-weight: 300;
+}
+.callout strong { color: var(--amber); font-weight: 500; }
+.callout.violet {
+  border-left-color: var(--violet-dim);
+  background: var(--violet-glow);
+}
+.callout.violet strong { color: var(--violet); }
+.callout.teal {
+  border-left-color: var(--teal);
+  background: var(--teal-glow);
+}
+.callout.teal strong { color: var(--teal); }
+
+/* ── MINISTRY CARDS ── */
+.ministry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 560px) { .ministry-grid { grid-template-columns: 1fr; } }
+
+.ministry-card {
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.ministry-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+}
+.ministry-card.phaneroo::before { background: var(--amber); }
+.ministry-card.zoe::before      { background: var(--violet); }
+.ministry-card.wh::before       { background: var(--teal); }
+
+.mc-day {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.4rem;
+}
+.mc-name {
+  font-family: var(--serif); font-size: 1.15rem;
+  color: var(--text); margin-bottom: 0.3rem;
+  line-height: 1.2;
+}
+.ministry-card.phaneroo .mc-name { color: var(--amber); }
+.ministry-card.zoe .mc-name      { color: var(--violet); }
+.ministry-card.wh .mc-name       { color: var(--teal); }
+
+.mc-founder {
+  font-size: 0.72rem; color: var(--muted);
+  font-weight: 300; margin-bottom: 0.6rem;
+}
+.mc-model {
+  font-size: 0.78rem; color: var(--text);
+  font-weight: 300; line-height: 1.55;
+}
+
+.mc-tag {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.ministry-card.phaneroo .mc-tag { color: var(--amber); border-color: var(--amber-dim); background: var(--amber-glow); }
+.ministry-card.zoe .mc-tag      { color: var(--violet); border-color: var(--violet-dim); background: var(--violet-glow); }
+.ministry-card.wh .mc-tag       { color: var(--teal); border-color: var(--teal); background: var(--teal-glow); }
+
+/* ── ATTRIBUTE TABLE ── */
+.attr-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 1rem 0; }
+.attr-table th {
+  font-family: var(--mono); font-size: 0.63rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-align: left;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--border); font-weight: 400;
+}
+.attr-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--faint);
+  vertical-align: top; font-weight: 300;
+  color: var(--text); line-height: 1.5;
+}
+.attr-table tr:last-child td { border-bottom: none; }
+.attr-table td:first-child {
+  font-family: var(--serif); font-size: 1rem;
+  color: var(--amber); white-space: nowrap;
+}
+.attr-table .highlight td { background: var(--surface); }
+
+/* ── COMPRESSION CHAIN ── */
+.chain {
+  display: flex; align-items: stretch;
+  gap: 0; margin: 2rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.chain-node {
+  flex: 1; padding: 1rem 1.1rem;
+  background: var(--surface); position: relative;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.chain-node:last-child { border-right: none; }
+.chain-node:hover { background: var(--surface2); }
+.chain-label {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.4rem;
+}
+.chain-name {
+  font-family: var(--serif); font-size: 1.05rem;
+  color: var(--text); display: block; margin-bottom: 0.35rem;
+}
+.chain-node.active .chain-name { color: var(--amber); }
+.chain-contrib {
+  font-size: 0.72rem; color: var(--muted);
+  font-weight: 300; line-height: 1.5;
+}
+.chain-arrow {
+  align-self: center; padding: 0 0.5rem;
+  color: var(--amber-dim); font-size: 1rem;
+  flex-shrink: 0;
+}
+@media (max-width: 560px) {
+  .chain { flex-direction: column; }
+  .chain-node { border-right: none; border-bottom: 1px solid var(--border); }
+  .chain-node:last-child { border-bottom: none; }
+  .chain-arrow { display: none; }
+}
+
+/* ── PENTAD ── */
+.pentad { position: relative; display: flex; flex-direction: column; gap: 0; }
+.pentad::before {
+  content: '';
+  position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px;
+  background: linear-gradient(to bottom, var(--amber-dim) 0%, var(--amber) 20%, var(--amber) 80%, var(--amber-dim) 100%);
+  opacity: 0.3; z-index: 0;
+}
+.penta-stage {
+  position: relative;
+  display: grid; grid-template-columns: 56px 1fr;
+  gap: 0 1.5rem; cursor: pointer;
+}
+.penta-node {
+  position: relative; display: flex;
+  flex-direction: column; align-items: center;
+  z-index: 1; padding-top: 20px;
+}
+.node-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--muted); background: var(--bg);
+  flex-shrink: 0; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.penta-stage.open .node-dot,
+.penta-stage:hover .node-dot {
+  border-color: var(--amber);
+  background: var(--amber-glow);
+  box-shadow: 0 0 14px var(--amber-dim);
+}
+.penta-body {
+  border: 1px solid transparent; border-radius: var(--radius);
+  margin: 8px 0; transition: border-color 0.2s, background 0.2s;
+  overflow: hidden;
+}
+.penta-stage:hover .penta-body { border-color: var(--border); background: var(--surface); }
+.penta-stage.open .penta-body  { border-color: var(--amber-dim); background: var(--surface); }
+
+.penta-head {
+  display: flex; align-items: baseline; gap: 1rem;
+  padding: 1rem 1.25rem 0.75rem; flex-wrap: wrap;
+}
+.stage-bantu {
+  font-family: var(--serif); font-size: 1.5rem;
+  line-height: 1; color: var(--text); font-weight: 400; flex-shrink: 0;
+}
+.penta-stage.open .stage-bantu { color: var(--amber); }
+.stage-gloss {
+  font-size: 0.73rem; color: var(--muted);
+  font-weight: 300; font-style: italic;
+}
+.stage-math {
+  margin-left: auto; font-family: var(--mono);
+  font-size: 0.78rem; color: var(--amber-dim);
+  white-space: nowrap; flex-shrink: 0;
+}
+.penta-stage.open .stage-math { color: var(--amber); }
+
+.penta-detail {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+.penta-stage.open .penta-detail { grid-template-rows: 1fr; }
+.penta-detail-inner { overflow: hidden; }
+
+.penta-content {
+  padding: 0 1.25rem 1.25rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+@media (max-width: 520px) { .penta-content { grid-template-columns: 1fr; } }
+
+.dblock {
+  padding: 0.85rem 1rem; background: var(--surface2);
+  border-radius: var(--radius); border: 1px solid var(--faint);
+}
+.dblock.wide { grid-column: 1 / -1; }
+.dlabel {
+  font-family: var(--mono); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.45rem;
+}
+.dblock p {
+  font-size: 0.82rem; line-height: 1.65;
+  color: var(--text); font-weight: 300;
+}
+.dblock code {
+  font-family: var(--mono); font-size: 0.78rem;
+  color: var(--amber); background: var(--bg);
+  padding: 0.1em 0.3em; border-radius: 2px;
+}
+
+.insight {
+  margin: 0 1.25rem 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--amber-dim);
+  background: var(--amber-glow);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.81rem; color: var(--text);
+  font-weight: 300; line-height: 1.65;
+  display: none;
+}
+.penta-stage.open .insight { display: block; }
+.insight strong { font-weight: 500; color: var(--amber); }
+
+.feedback-arc {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1.5rem 0 0; margin-left: 56px; margin-bottom: 1rem;
+}
+.arc-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, var(--amber-dim), transparent);
+}
+.arc-label {
+  font-family: var(--mono); font-size: 0.65rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--amber-dim); white-space: nowrap;
+}
+.arc-arrow {
+  width: 0; height: 0;
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  border-right: 7px solid var(--amber-dim);
+}
+
+/* ── WALK STATS ── */
+.walk-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 520px) { .walk-stats { grid-template-columns: repeat(2, 1fr); } }
+.stat-card {
+  padding: 1rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  text-align: center;
+}
+.stat-val {
+  font-family: var(--serif); font-size: 1.6rem;
+  color: var(--amber); line-height: 1; margin-bottom: 0.3rem;
+}
+.stat-label {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── THEOREM BLOCK ── */
+.theorem {
+  margin: 2rem 0; padding: 1.5rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.theorem-label {
+  font-family: var(--mono); font-size: 0.63rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.75rem;
+}
+.theorem-body {
+  font-family: var(--serif); font-size: 1.05rem;
+  line-height: 1.6; color: var(--text);
+}
+.theorem-body em { color: var(--amber); font-style: italic; }
+
+/* ── FOOTER ── */
+footer {
+  margin-top: 4rem; border-top: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  max-width: 780px; margin-left: auto; margin-right: auto;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 0.5rem;
+}
+footer .brand { font-family: var(--serif); font-size: 1rem; color: var(--amber); font-style: italic; }
+footer .ts { font-family: var(--mono); font-size: 0.63rem; color: var(--muted); letter-spacing: 0.08em; }
+
+.hint {
+  font-size: 0.72rem; color: var(--muted); font-weight: 300;
+  margin-left: 56px; padding: 0.5rem 0 0; opacity: 0.6;
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <div class="logo-wrap" aria-hidden="true">
+      <img class="logo-dark"  src="https://abikesa.github.io/logos/assets/ukubona-dark.png"  alt=""/>
+      <img class="logo-light" src="https://abikesa.github.io/logos/assets/ukubona-light.png" alt=""/>
+    </div>
+    <div class="nav-brand">Ukubona <span class="nav-sub">· The Kigo Geodesic · Field Notes · June 29, 2026</span></div>
+    <button class="theme-btn" id="theme-btn" aria-label="Toggle color theme">light</button>
+  </div>
+</nav>
+
+<!-- ── HEADER ── -->
+<header>
+  <p class="eyebrow">Ukubona LLC · Epistemic Archive · June 29, 2026</p>
+  <h1>The <em>Kigo Geodesic</em>:<br>Cross-Vector Reverence<br>on Foot</h1>
+  <p class="subtitle">
+    Field notes from five hours at Hotel Noesis, one gym sighting of Prophet Elvis Mbonye,
+    and a 4.5 × 2 mile walk through the heart of Uganda's most sophisticated
+    charismatic ecosystem — compressed through the pentadic framework.
+  </p>
+</header>
+
+<main>
+
+  <!-- ── WALK STATS ── -->
+  <div class="section-label">The walk · Munyonyo → Kigo → Munyonyo</div>
+
+  <div class="walk-stats">
+    <div class="stat-card">
+      <div class="stat-val">4.5</div>
+      <div class="stat-label">miles one way</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">9</div>
+      <div class="stat-label">miles round trip</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">5h</div>
+      <div class="stat-label">at Noesis</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">D−1</div>
+      <div class="stat-label">before Zoe Tuesday</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>
+      The walk runs south from Munyonyo along Entebbe Road through Kigo — the same corridor that hosts Zoe Grounds, Elvis Mbonye's operational headquarters. Tomorrow is Tuesday: Zoe's weekly fellowship day. The walk that frames this note is therefore a literal geodesic through the epicenter of Uganda's most rarefied prophetic ministry, taken on foot, by a cardio observer, the day before the congregation assembles.
+    </p>
+    <p>
+      Mbonye was at Hotel Noesis instead. In the gym. In all white. Visibly exhausted. The observation is more data-rich than any interview.
+    </p>
+  </div>
+
+  <!-- ── NOESIS ── -->
+  <div class="section-label">Hotel Noesis · the aesthetic as theology</div>
+
+  <div class="prose">
+    <p>
+      Noesis is almost certainly designed by <strong>Jacinta Kaburungi</strong> — architect, Makerere School of Architecture 1999–2024, Africa Hall, secondary at Mt. St. Mary's Namagunga, primary at Kampala Parents School (KPS). The observer: Medicine 1999–2024, Livingstone Hall, King's College Budo, Kitante Primary (the original KPS). Network overlap: approximately 95%. Small world. Intentional world.
+    </p>
+    <p>
+      The compound has evolved across three structures via sequential land acquisition: a private home, then a hotel, then restaurant, conference rooms, pool. The palette throughout is <em>white as snow</em> — not sterile, but luminous. Intentional. Mbonye himself arrived dressed in the same register. This is not coincidence. This is a designed phenomenology: inhabit the values before anyone speaks.
+    </p>
+  </div>
+
+  <div class="callout">
+    <strong>Architecture is theology frozen in concrete.</strong> Remove every cross from Noesis, remove every preacher — the white palette still communicates purity, order, transcendence, abundance. Jacinta Kaburungi did not merely design a hotel. She designed the preconditions for reverence. The building is Stage II of the pentad: the coordinate chart imposed before the sermon begins.
+  </div>
+
+  <div class="prose">
+    <p>
+      The staff play gospel amapiano when slow on customers. They almost certainly do not drink the alcohol they serve. This is the pragmatic Ugandan hospitality balance: serve the market, keep the internal culture aligned with the dominant values of the workers. Christianity in Uganda is not the colonial teetotalism it is sometimes reduced to — though that history is real, the English missionaries genuinely doubting African self-regulation and coding abstinence as holiness. What remains is something indigenized, amplified, and now commercially functional.
+    </p>
+  </div>
+
+  <!-- ── MBONYE OBSERVATION ── -->
+  <div class="section-label">The gym · what no camera tells you</div>
+
+  <div class="prose">
+    <p>
+      Mbonye was exhausted. That is the most important data point of the session, and it is the one that only proximity produces. Upper-body emphasis, no visible cardio gear, all white — the outfit committed to whether or not the workout did. The exhaustion maps onto everything else: Tuesday fellowships, major events at Zoe Grounds, travel, broadcasts, leadership demands, and apparently a disciplined gym schedule on top of all of it.
+    </p>
+  </div>
+
+  <div class="callout violet">
+    <strong>Why maintain a physique at all?</strong> Not vanity. Signaling. Humans infer hidden variables from visible ones. A disciplined body implies self-control, delayed gratification, consistency, health, leadership. The signal is costly. Costly signals are persuasive. This is evolutionary biology before it is theology — but in Mbonye's framework, they are the same argument. Heaven is not shabby. Glory is not weak. The body is testimony.
+  </div>
+
+  <div class="prose">
+    <p>
+      The observer is a cardio person. Outdoor or pool. 4.5 miles on Entebbe Road. This is not a competition — it is a different theory of what the body is for. Mbonye's upper-body emphasis is a broadcast medium. The cardio walk is a <em>processing</em> medium. Different machines, different outputs, same underlying discipline. The contrast is itself data.
+    </p>
+  </div>
+
+  <!-- ── THREE MINISTRIES ── -->
+  <div class="section-label">The triadic landscape · three models, one pipeline</div>
+
+  <div class="ministry-grid">
+    <div class="ministry-card phaneroo">
+      <div class="mc-day">Thursday</div>
+      <div class="mc-name">Phaneroo</div>
+      <div class="mc-founder">Apostle Grace Lubega · est. ~2014</div>
+      <div class="mc-model">Enterprise model. Massive centralized weekly gatherings — 10,000+ in person, tens of thousands streaming. Annual Night of Prayer. My Great Price women's conference. Dominates digital. Former banker. Makerere University (Statistics/Business).</div>
+      <span class="mc-tag">Enterprise · Media · Scale</span>
+    </div>
+    <div class="ministry-card zoe">
+      <div class="mc-day">Tuesday · D-Day tomorrow</div>
+      <div class="mc-name">Zoe Fellowship</div>
+      <div class="mc-founder">Prophet Elvis Mbonye · est. ~2012–2014</div>
+      <div class="mc-model">Proprietary IP model. Monocentric, high-end prophetic ministry. Exclusive events, Honor Day, TV broadcast. Attracts educated/middle-class, politicians, doctors, architects. Busoga College Mwiri, S6 ~2001.</div>
+      <span class="mc-tag">Prophetic · Exclusive · IP</span>
+    </div>
+    <div class="ministry-card wh">
+      <div class="mc-day">Sunday</div>
+      <div class="mc-name">Worship Harvest</div>
+      <div class="mc-founder">Apostle Moses Mukisa · est. ~2003–2006</div>
+      <div class="mc-model">SaaS model. Aggressive decentralized church-planting engine. 100–150+ locations across Uganda and East Africa. Missional Communities. Emerged from Makerere's St. Francis chapel. Architecture background. Targeting 3,000 churches by 2042.</div>
+      <span class="mc-tag">Missional · Decentralized · Scale</span>
+    </div>
+  </div>
+
+  <!-- ── SCHEDULING AS FILTER ── -->
+  <div class="section-label">The scheduling as filter · a commitment signal</div>
+
+  <div class="prose">
+    <p>
+      Tuesday and Thursday are not convenience. They are an intentional filter. The person who reorganizes a weekday around a fellowship has restructured their week to make this primary — not habitual, not social, not obligatory. The selection mechanism runs in one direction: these slots attract the committed, the underemployed, the self-employed, and increasingly in Kampala's professional class, the person who controls their own schedule <em>precisely because they have succeeded</em>.
+    </p>
+    <p>
+      Worship Harvest's Sunday slot is the Makerere/St. Francis/Church of Uganda inheritance showing. Institutional, civic-calendar aligned, accessible to anyone with a conventional job. It lowers the commitment threshold. Broader base, lower intensity per member, more families. A different theory of growth: wide and slow rather than narrow and intense.
+    </p>
+  </div>
+
+  <div class="callout teal">
+    <strong>The Phaneroo/Zoe weekday bet:</strong> fewer people, higher intensity, higher loyalty, higher cross-vector resonance per attendee. The Tuesday/Thursday crowd self-selects into people for whom this is structurally central, not socially habitual. The scheduling is not logistics. It is theology made operational.
+  </div>
+
+  <!-- ── CROSS-VECTOR REVERENCE ── -->
+  <div class="section-label">Cross-vector reverence · the moat</div>
+
+  <table class="attr-table">
+    <thead>
+      <tr>
+        <th>Domain</th>
+        <th>CEO</th>
+        <th>Professor</th>
+        <th>Politician</th>
+        <th>Elite preacher</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Wealth</td>
+        <td>✓</td><td>—</td><td>✓</td><td>✓</td>
+      </tr>
+      <tr>
+        <td>Meaning</td>
+        <td>—</td><td>partly</td><td>partly</td><td>✓✓✓</td>
+      </tr>
+      <tr>
+        <td>Community</td>
+        <td>—</td><td>—</td><td>partly</td><td>✓✓✓</td>
+      </tr>
+      <tr>
+        <td>Ritual</td>
+        <td>—</td><td>—</td><td>—</td><td>✓✓✓</td>
+      </tr>
+      <tr>
+        <td>Time horizon</td>
+        <td>Quarterly</td><td>Lifetime</td><td>Election cycle</td><td>Eternity</td>
+      </tr>
+      <tr class="highlight">
+        <td>Marriage</td>
+        <td>—</td><td>—</td><td>—</td><td>✓✓✓</td>
+      </tr>
+      <tr class="highlight">
+        <td>Death</td>
+        <td>—</td><td>—</td><td>—</td><td>✓✓✓</td>
+      </tr>
+      <tr class="highlight">
+        <td>Birth</td>
+        <td>—</td><td>—</td><td>—</td><td>✓✓✓</td>
+      </tr>
+      <tr class="highlight">
+        <td>Family decisions</td>
+        <td>Rarely</td><td>Sometimes</td><td>Rarely</td><td>Constantly</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="theorem">
+    <div class="theorem-label">Theorem · cross-vector reverence</div>
+    <div class="theorem-body">
+      A Fortune 500 CEO is extraordinarily powerful <em>inside a corporation</em>. A pastor is powerful <em>inside a civilization</em>. Those are completely different optimization problems. Reverence emerges when observers infer that excellence in one coordinate predicts excellence in many others — when the whole manifold appears internally coherent. The preacher wins not by dominating a single domain, but by appearing as evidence that the domains are unified. <em>That inference is the moat.</em>
+    </div>
+  </div>
+
+  <!-- ── PENTADIC COMPRESSION ── -->
+  <div class="section-label">Pentadic compression · click any stage</div>
+  <p class="hint">↓ tap to open</p>
+
+  <div class="pentad" id="pentad">
+
+    <!-- I -->
+    <div class="penta-stage" onclick="toggle(this)">
+      <div class="penta-node"><div class="node-dot"></div></div>
+      <div class="penta-body">
+        <div class="penta-head">
+          <span class="stage-bantu">Okubonabona</span>
+          <span class="stage-gloss">the raw landscape · Kampala's spiritual tensor</span>
+          <span class="stage-math">θᵗ · thousands of Born-Again fellowships</span>
+        </div>
+        <div class="penta-detail"><div class="penta-detail-inner">
+          <div class="penta-content">
+            <div class="dblock">
+              <div class="dlabel">The landscape</div>
+              <p>Uganda's Pentecostal/Born-Again ecosystem: thousands of fellowships, hundreds of urban ministries, an explosion post-2000 in Kampala's professional class. No centralized census. No single scalar. All possible forms of charismatic expression — simultaneously available, simultaneously intractable. The continuous pitch space of Ugandan Christianity.</p>
+            </div>
+            <div class="dblock">
+              <div class="dlabel">The search problem</div>
+              <p>What makes a ministry not just survive but achieve cross-vector reverence? The search space is enormous. Most ministries collapse into single-vector operations: healing only, prosperity only, discipleship only. The rare ones become <em>manifolds</em>. That is the selection pressure this landscape runs.</p>
+            </div>
+            <div class="dblock wide">
+              <div class="dlabel">What Nietzsche was actually diagnosing</div>
+              <p>"God is dead" is not atheism. It is a diagnosis of a civilization's value-generating machinery collapsing. In Kampala 2026, the opposite is visible: new, entrepreneurial value-generating institutions are emerging — unmistakably African, media-native, aesthetically intentional, organizationally sophisticated. Nietzsche would have found Kampala more interesting than Berlin. Not to convert. To observe what happens when new meaning-infrastructure is being built in real time.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>Stage I is the condition of the field, not the answer.</strong> Most ministries never leave it — they expand into complexity without compressing toward a scalar. Phaneroo, Zoe, and Worship Harvest are unusual precisely because they found compression operators. The question is: what are those operators?
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- II -->
+    <div class="penta-stage" onclick="toggle(this)">
+      <div class="penta-node"><div class="node-dot"></div></div>
+      <div class="penta-body">
+        <div class="penta-head">
+          <span class="stage-bantu">Kubona</span>
+          <span class="stage-gloss">the coordinate chart · elite schooling pipeline</span>
+          <span class="stage-math">J = ∂y/∂x · Mwiri · Makerere · Budo</span>
+        </div>
+        <div class="penta-detail"><div class="penta-detail-inner">
+          <div class="penta-content">
+            <div class="dblock">
+              <div class="dlabel">The discretization</div>
+              <p>Busoga College Mwiri, Makerere University, King's College Budo — these are coordinate systems imposed on the continuous social space. They don't produce identical people. They produce people who share a baseline: executive presence, disciplined communication, old-boys-network capital, and a high tolerance for institutional ambition. Equal temperament for Ugandan leadership.</p>
+            </div>
+            <div class="dblock">
+              <div class="dlabel">The pipeline</div>
+              <p>Mbonye: Mwiri S6 ~2001, then direct prophetic enterprise. Mukisa: Makerere Architecture. Lubega: Makerere Business/Stats, formerly a banker. All three compressed through the same coordinate chart. The network provides launchpad; the anointing — real or perceived — provides ignition. Mwiri confidence is not separable from Zoe's authority.</p>
+            </div>
+            <div class="dblock wide">
+              <div class="dlabel">Architecture as Stage II</div>
+              <p>Jacinta Kaburungi's work on Noesis operates at exactly this layer. The white palette, the three-structure compound, the tasteful restraint — these are a coordinate chart imposed on the visitor's nervous system before any content is delivered. The hotel is the Jacobian of the ministry: it maps the client's raw experience (arrival, entry, orientation) into a curated space of possible responses, collapsing the tensor toward a predetermined aesthetic eigenmode. The preacher walks into a room that has already done Stage II for him.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The discretization is social before it is spiritual.</strong> What Mwiri and Makerere do for these founders is what 12-TET does for the gospel pianist: they impose a coordinate system that makes the subsequent search tractable. Without the shared schooling DNA, the network capital, and the baseline executive competence — the spiritual gifting would have no launchpad. The coordinate chart comes first.
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- III -->
+    <div class="penta-stage" onclick="toggle(this)">
+      <div class="penta-node"><div class="node-dot"></div></div>
+      <div class="penta-body">
+        <div class="penta-head">
+          <span class="stage-bantu">Ivyabona</span>
+          <span class="stage-gloss">compression · the three models · dominant eigenmodes</span>
+          <span class="stage-math">SVD(J) · Enterprise · IP · SaaS</span>
+        </div>
+        <div class="penta-detail"><div class="penta-detail-inner">
+          <div class="penta-content">
+            <div class="dblock">
+              <div class="dlabel">Three eigenmodes, one substrate</div>
+              <p>Phaneroo (Enterprise): centralized scale, media dominance, massive logistics. Zoe (Proprietary IP): monocentric, prophetic consulting, high-value exclusive access. Worship Harvest (SaaS): decentralized church-planting engine, geometric growth through small replicable units. Same elite schooling input. Three different spectral decompositions of ministry-space.</p>
+            </div>
+            <div class="dblock">
+              <div class="dlabel">The female majority</div>
+              <p>All three skew 60–80% female. The weekday models (Phaneroo, Zoe) skew highest. Women form the operational core — logistics, volunteering, institutional consistency. The men who show up are disproportionately all-in. This is not incidental: these ministries offer frameworks for personal agency and holistic success that resonate with educated, ambitious women who find traditional religiosity passive. The messaging <em>earns</em> the female majority.</p>
+            </div>
+            <div class="dblock wide">
+              <div class="dlabel">What compression looks like at Stage III</div>
+              <p>Berklee notation compresses decades of harmonic practice into one symbol: <code>Gmaj7(#11)</code>. These ministry models are analogous compressions. "Zoe Fellowship" is a token that indexes: prophetic authority, Tuesday cadence, Kigo geography, all-white aesthetic, educated urban female majority, high-commitment filter, honor culture, political access, Mwiri pedigree, elite social network. The name is the eigenmode. It compresses the search space into a navigable label.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The gender distribution is itself a Jacobian insight.</strong> The red cells — the dimensions of maximum sensitivity — are meaning, community, family decisions, birth, death. These are the domains where women in Kampala are most under-served by purely secular institutions. The ministries didn't design for this market. They discovered it by being genuinely responsive to it. The sensitivity matrix revealed by attendance is the honest one.
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- IV -->
+    <div class="penta-stage" onclick="toggle(this)">
+      <div class="penta-node"><div class="node-dot"></div></div>
+      <div class="penta-body">
+        <div class="penta-head">
+          <span class="stage-bantu">Ukubona</span>
+          <span class="stage-gloss">to see · the search itself · the costly signal</span>
+          <span class="stage-math">γ|ε_FGT|² · all-white · gym exhaustion</span>
+        </div>
+        <div class="penta-detail"><div class="penta-detail-inner">
+          <div class="penta-content">
+            <div class="dblock">
+              <div class="dlabel">The gym as descent</div>
+              <p>The gospel pianist performs Monte Carlo Tree Search with an aesthetic evaluation function. Mbonye at the gym is performing a parallel search: each workout is a perturbation of the signal his body broadcasts. Most people don't notice. Some notice and update their Bayesian prior. The exhaustion is a costly signal that the search is real — not performed for the camera, not casual, not optional. Jitter: grace notes, trills. Gym: form, weight, reps. Both are SGD.</p>
+            </div>
+            <div class="dblock">
+              <div class="dlabel">The white as search</div>
+              <p>All-white gym outfit on a day he is genuinely exhausted. This is not optimal for sweat management. It is a commitment signal: I wear the statement whether or not conditions are convenient. The congregation at Zoe will not see the gym session. But the hotel staff will. The rooftop bar regulars will. The cardio observer walking in will. The signal propagates through all channels simultaneously. This is what it means to have a consistent eigenmode.</p>
+            </div>
+            <div class="dblock wide">
+              <div class="dlabel">Ukubona at this stage</div>
+              <p>The digital twin performs the same search Mbonye performs — but in the epistemic domain rather than the social one. Every prediction issued by the twin at time <code>t</code> is a costly commitment: it will be scored against <code>y_observed(t+1)</code>. The FGT error is the gym exhaustion equivalent — the honest signal that the search is real and not retrospective. A ministry that never issues falsifiable predictions and a consulting firm that never tracks outcomes are structurally equivalent: both are performing search without accepting ground truth. Both accumulate narrative debt.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The most important observation from Noesis:</strong> Mbonye looked exhausted. That sentence contains more information than any published biography. It says: the search is real, the cost is real, the commitment is current. The congregation will not see this. The NDJSON ledger would record it as a field observation. In the pentad, Stage IV is where the reality of the search becomes visible — not in the polished Tuesday sermon, but in the Monday gym session.
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- V -->
+    <div class="penta-stage" onclick="toggle(this)">
+      <div class="penta-node"><div class="node-dot"></div></div>
+      <div class="penta-body">
+        <div class="penta-head">
+          <span class="stage-bantu">Sawubona</span>
+          <span class="stage-gloss">I see you · the walk as ground truth · D-day</span>
+          <span class="stage-math">L(θᵗ⁺¹) · Zoe tomorrow · loop closes</span>
+        </div>
+        <div class="penta-detail"><div class="penta-detail-inner">
+          <div class="penta-content">
+            <div class="dblock">
+              <div class="dlabel">What the walk produces</div>
+              <p>Tomorrow the Zoe Grounds will fill. The congregation will bring their tensors: marriages, careers, sickness, politics, uncertainty, money, guilt. The sermon is the matrix. The altar call is the vector. Walking out the door is the scalar. The pianist predicted at <code>t</code>. The congregation reacts at <code>t+1</code>. That reaction — bodies filling the grounds, testimonies given, actions taken or deferred — is the ground truth. Mbonye does not control it. He only offers the compression.</p>
+            </div>
+            <div class="dblock">
+              <div class="dlabel">The loop that closes</div>
+              <p>The walk through Kigo on June 29 is the day before the loop closes. Mbonye in the gym is the prior being updated — not consciously, but genuinely. The exhaustion is the price of running the loop at scale. The tradition updates when the congregation keeps what it hears. What they keep this Tuesday will modify next Tuesday's search. Gospel evolves exactly as the control loop predicts. The FGT runs whether or not anyone is watching.</p>
+            </div>
+            <div class="dblock wide">
+              <div class="dlabel">What Ukubona is, finally</div>
+              <p>These three ministries have independently evolved into highly effective human compression systems. They take high-dimensional human experience and reliably produce committed action — the scalar. Ukubona's ambition is to abstract that compression process away from any single domain and make it a general computational architecture for sovereignty itself. The preacher compresses meaning. The twin compresses decisions. The difference is auditability: a NDJSON ledger does not forgive narrative patches. The loop closes on schedule, whether or not the sermon was convincing. <em>That is the asymmetry that matters.</em></p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>Sawubona — I see you.</strong> The walk sees the grounds before they fill. The gym sees the prophet before the prophecy. The architecture sees the congregation before they arrive. The pentad sees the system before it produces the scalar. <em>Okubala si Kulaba:</em> counting is not seeing. The walk is 9 miles of seeing.
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div><!-- /pentad -->
+
+  <div class="feedback-arc">
+    <div class="arc-arrow"></div>
+    <div class="arc-line"></div>
+    <span class="arc-label">θᵗ⁺¹ → Zoe Tuesday → loop closes → tradition updates</span>
+  </div>
+
+  <!-- ── CLOSING THEOREM ── -->
+  <div class="section-label">The asymmetry · what makes Ukubona different</div>
+
+  <div class="callout">
+    <strong>The reflexive turn.</strong> The hustle-gospel genre is exposed to the same charge as any framework: it might be narrative dressed as procedure. What breaks the symmetry is the accountability loop. In hustle-gospel, the audience can always say "you didn't execute correctly" — the loop never closes because there is no agreed observable. In the Ukubona architecture, the loop closes on schedule. <code>ε_FGT = y_predicted(t) − y_observed(t+1)</code>. The client either predicted correctly or they did not. You cannot narrative-patch an append-only NDJSON ledger. That asymmetry is not a detail. It is the philosophical center.
+  </div>
+
+  <div class="theorem">
+    <div class="theorem-label">Final theorem · the walk as method</div>
+    <div class="theorem-body">
+      The cardio observer walking 4.5 miles through Kigo the day before Zoe Tuesday is running a different kind of search than the gym observer lifting weights at Noesis. Both are costly. Both produce signal. The difference is in what kind of ground truth each seeks. The walk seeks the <em>geography of the system</em> — what lies between, what the terrain actually is, where the grounds sit relative to the road. The gym seeks the <em>state of the agent</em> — exhausted or fresh, committed or performed. Together, field and figure. <em>Together, Ukubona.</em>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="brand">Ukubona LLC</span>
+  <span class="ts">The Kigo Geodesic · Field Notes · June 29, 2026 · Munyonyo → Kigo → Munyonyo</span>
+</footer>
+
+<script>
+(function(){
+  var html = document.documentElement;
+  var btn  = document.getElementById('theme-btn');
+  var curr = 'dark';
+  function apply(t){
+    curr = t;
+    html.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? 'light' : 'dark';
+  }
+  btn.addEventListener('click', function(){ apply(curr === 'dark' ? 'light' : 'dark'); });
+  apply('dark');
+})();
+
+function toggle(el) {
+  var wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.penta-stage').forEach(function(s){ s.classList.remove('open'); });
+  if (!wasOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
